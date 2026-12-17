@@ -1,0 +1,55 @@
+ruff.....................................................................Failed
+- hook id: ruff
+- exit code: 1
+
+cashback.py:2:5: F841 Local variable `debug_var` is assigned to but never used
+  |
+1 | def calculate_cashback(purchases: list[float], is_vip: bool = False) -> float:
+2 |     debug_var = "test"
+  |     ^^^^^^^^^ F841
+3 |     total = 0.0
+4 |     for amount in purchases:
+  |
+  = help: Remove assignment to unused variable `debug_var`
+
+cashback.py:7:24: E712 Avoid equality comparisons to `True`; use `if is_vip:` for truth checks
+  |
+5 |         if amount <= 0:
+6 |             continue
+7 |         rate = 0.05 if is_vip == True else 0.02
+  |                        ^^^^^^^^^^^^^^ E712
+8 |         total += amount * rate
+9 |     return round(total, 0)
+  |
+  = help: Replace with `is_vip`
+
+Found 2 errors.
+No fixes available (2 hidden fixes can be enabled with the `--unsafe-fixes` option).
+
+ruff-format..............................................................Passed
+pytest...................................................................Failed
+- hook id: pytest
+- exit code: 1
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: <project>
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1
+collected 2 items
+
+tests\test_cashback.py .F                                                [100%]
+
+================================== FAILURES ===================================
+________________________ test_vip_cashback_with_cents _________________________
+
+    def test_vip_cashback_with_cents():
+>       assert calculate_cashback([125.0], is_vip=True) == 6.25
+E       assert 6.0 == 6.25
+E        +  where 6.0 = calculate_cashback([125.0], is_vip=True)
+
+tests\test_cashback.py:9: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cashback.py::test_vip_cashback_with_cents - assert 6.0 == 6.25
+========================= 1 failed, 1 passed in 0.18s =========================
+

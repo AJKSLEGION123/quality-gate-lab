@@ -1,0 +1,6 @@
+ruff.....................................................................Passed
+ruff-format..............................................................Passed
+pytest...................................................................Passed
+[main c031d66] feat: configure pre-commit and fix cashback rounding
+ 2 files changed, 18 insertions(+), 9 deletions(-)
+ create mode 100644 .pre-commit-config.yaml
